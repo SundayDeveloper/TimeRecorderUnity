@@ -1,4 +1,6 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.Timeline;
 
 public class AspectRatioKeeper : MonoBehaviour
 {
@@ -8,75 +10,62 @@ public class AspectRatioKeeper : MonoBehaviour
     [SerializeField] private int targetHeight;
     [SerializeField] private int currentWidth;
     [SerializeField] private int currentHeight;
-
     [SerializeField] private int lastWidth;
     [SerializeField] private int lastHeight;
-    [SerializeField] private int counter ;
+    [SerializeField] GameObject BaseText;
+    private int frames_window_size_is_not_changed_for;
 
     void Start()
     {
-        currentWidth = Screen.width;
-        currentHeight = Screen.height;
-
-        float currentAspectRatio = (float)currentWidth / currentHeight;
-        if (currentAspectRatio == TargetAspectRatio)
-        {
-            targetWidth = currentWidth;
-            targetHeight = currentHeight;
-
-        }
-
-        else if (currentAspectRatio < TargetAspectRatio) // 細すぎたら太くする
-        {
-            targetWidth = Mathf.RoundToInt(currentHeight * TargetAspectRatio);
-            targetHeight = currentHeight;
-        }
-        else // 太すぎたら縦に伸ばす
-        {
-            targetWidth = currentWidth;
-            targetHeight = Mathf.RoundToInt(currentWidth / TargetAspectRatio);
-        }
-
-        Screen.SetResolution(targetWidth, targetHeight, FullScreenMode.Windowed);
-        lastWidth  = Screen.width;
-        lastHeight = Screen.height;
-
-        counter = 0;
-    }
-    void Update()
-    {
-        if (Screen.fullScreenMode != FullScreenMode.Windowed) { return; }
-
-        counter++;
-        if(counter < 15) { return ;}
-        else { counter = 0; }
-
         currentWidth  = Screen.width;
         currentHeight = Screen.height;
 
-        if (currentWidth == lastWidth && currentHeight == lastHeight) { return; }
+        targetWidth = currentWidth;
+        targetHeight = Mathf.RoundToInt(targetWidth / TargetAspectRatio);
 
-        if (currentWidth <= 0 || currentHeight <= 0)
+        Screen.SetResolution(targetWidth, targetHeight, FullScreenMode.Windowed);
+        //BaseText.GetComponent<TMP_Text>().text = "勤怠ぽちっと記録くん---";
+    }
+
+    void Update()
+    {
+        //BaseText.GetComponent<TMP_Text>().text = "勤怠ぽちっと記録くん---";
+
+        lastWidth = currentWidth;
+        lastHeight = currentHeight;
+
+        currentWidth = Screen.width;
+        currentHeight = Screen.height;
+
+        if (currentWidth != lastWidth || currentHeight != lastHeight) 
         {
+            frames_window_size_is_not_changed_for = 0;
+            return; 
+        }
+        ++frames_window_size_is_not_changed_for;
+        if (frames_window_size_is_not_changed_for < 10) { return; }
+
+        //BaseText.GetComponent<TMP_Text>().text = "勤怠ぽちっと記録くん+++";
+        if (currentWidth == targetWidth && currentHeight == targetHeight)
+        {          
             return;
         }
 
-        float currentAspectRatio = (float)currentWidth / currentHeight;
+        var prevTargetWidth = targetWidth;
 
-        if (currentHeight != targetHeight) // 高さが変わった
+        //BaseText.GetComponent<TMP_Text>().text = "勤怠ぽちっと記録くん***";
+        if (currentWidth != prevTargetWidth)
         {
-            // 横幅を調整
-            targetWidth = Mathf.RoundToInt(currentHeight * TargetAspectRatio);
-            targetHeight = currentHeight;
-        }
-        else if (currentWidth != targetWidth)
-        { // 幅が変わった
             targetWidth = currentWidth;
-            targetHeight = Mathf.RoundToInt(currentWidth / TargetAspectRatio);
+            targetHeight = Mathf.RoundToInt(targetWidth / TargetAspectRatio);
         }
-        Screen.SetResolution(targetWidth, targetHeight, FullScreenMode.Windowed);
-        lastWidth  = Screen.width;
-        lastHeight = Screen.height;        
+        else
+        {
+            targetHeight = currentHeight;
+            targetWidth = Mathf.RoundToInt(targetHeight * TargetAspectRatio);
+        }
 
+        Screen.SetResolution(targetWidth, targetHeight, FullScreenMode.Windowed);
     }
+
 }
