@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: a507581340702d64bb431545819b3fe8
+guid: 81cf24e0ef46af94cbef567bcb619129
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - BIZ UDGothic
+  - Yu Gothic
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
