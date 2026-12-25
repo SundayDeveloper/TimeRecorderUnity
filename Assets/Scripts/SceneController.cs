@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Data;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -8,7 +9,6 @@ public class SceneController : MonoBehaviour
 {
     [SerializeField] GameObject Canvas;
 
-    //GameObject Base;
     GameObject ProjectCodeBase;
 
     GameObject JobSelectBase;
@@ -21,9 +21,10 @@ public class SceneController : MonoBehaviour
     GameObject[] JobSelectButtons;
     GameObject JobInputField;
 
-
     GameObject CreateJobButton;
 
+    RecordManager eventManager;
+    RecordManager jobManager;
 
     [SerializeField] ConfirmationController confirmationController;
 
@@ -57,7 +58,6 @@ public class SceneController : MonoBehaviour
             JobSelectButtons[i] = JobSelectBase.transform.Find("JobSelectButton" + i.ToString("00")).gameObject;
             JobSelectButtons[i].SetActive(false);
         }
-
         var CreateJobBase = Base.transform.Find("CreateJobBase").gameObject;
         JobInputField = CreateJobBase.transform.Find("JobInputField").gameObject;
         CreateJobButton = CreateJobBase.transform.Find("CreateJobButton").gameObject;
@@ -141,6 +141,11 @@ public class SceneController : MonoBehaviour
 
         // ここに終了処理を書く
         Debug.Log("終了処理は未実装です。");
+    }
+
+    private void OnDestroy()
+    {
+
     }
 
 }
