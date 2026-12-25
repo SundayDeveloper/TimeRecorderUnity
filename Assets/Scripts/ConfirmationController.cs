@@ -6,6 +6,9 @@ public class ConfirmationController : MonoBehaviour
 {
     [SerializeField] GameObject ConfirmBase;
     TMP_Text ConfirmText;
+
+    public bool? answer;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {   
@@ -20,24 +23,34 @@ public class ConfirmationController : MonoBehaviour
         
     }
 
-    public void Confirm(string ActionName)
+    public void Confirm(string ActionName, bool IsFullText = false)
     {
-        ConfirmText.text = $"本当に{ActionName}しますか？";
+        if (IsFullText)
+        {
+            ConfirmText.text = ActionName;
+        }
+        else
+        {
+            ConfirmText.text = $"本当に{ActionName}しますか？";
+        }
         ConfirmBase.SetActive(true);
     }
 
-    public bool GetActive()
-    {
-        return ConfirmBase.activeSelf;
+    public bool? activeSelf
+    { 
+        get { return ConfirmBase.activeSelf; }
+        private set { }
     }
 
     public void OnYesButtonClicked()
     {
+        answer = true;
         ConfirmBase.SetActive(false);
     }
 
     public void OnNoButtonClicked()
     {
+        answer = false;
         ConfirmBase.SetActive(false);
     }
 
