@@ -64,22 +64,6 @@ public class SceneController : MonoBehaviour
         
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    public void OnBreakButtonClicked()
-    {
-        StartCoroutine(LaunchAndWaitForConfirmationDialog("休憩"));
-    }
-
-    public void OnExitButtonClicked()
-    {
-        StartCoroutine(LaunchAndWaitForConfirmationDialog("就寝"));
-    }
-
     void SetInteractivility(bool interactive)
     {
         PreviousButton.GetComponent<Button>().interactable = interactive;
@@ -88,7 +72,7 @@ public class SceneController : MonoBehaviour
         BreakButton.GetComponent<Button>().interactable = interactive;
         ExitButton.GetComponent<Button>().interactable = interactive;
 
-        for(int i = 0; i < numOfJobSelectButtons; i++)
+        for (int i = 0; i < numOfJobSelectButtons; i++)
         {
             JobSelectButtons[i].GetComponent<Button>().interactable = interactive;
         }
@@ -97,13 +81,66 @@ public class SceneController : MonoBehaviour
         CreateJobButton.GetComponent<Button>().interactable = interactive;
     }
 
-    IEnumerator LaunchAndWaitForConfirmationDialog(string ActionName)
+
+    IEnumerator RecordJob(string ActionName)
     {
         SetInteractivility(false);
         confirmationController.Confirm(ActionName);
-        yield return new WaitUntil( ()=> confirmationController.GetActive() == false );
+        yield return new WaitUntil(() => confirmationController.activeSelf == false);
         SetInteractivility(true);
+
+        if(confirmationController.answer == true)
+        {
+            Debug.Log($"{ActionName}を開始します。");
+        }
+        else
+        {
+            Debug.Log($"{ActionName}をキャンセルしました。");
+        }
         yield return null;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public void OnBreakButtonClicked()
+    {
+        StartCoroutine(RecordJob("休憩"));
+    }
+
+    public void OnExitButtonClicked()
+    {
+        StartCoroutine(TerminateApplication());
+    }
+
+    IEnumerator TerminateApplication()
+    {
+        //
+        SetInteractivility(false);
+        confirmationController.Confirm("就寝");
+        yield return new WaitUntil(() => confirmationController.activeSelf == false);        
+        if (confirmationController.answer == false)
+        {
+            SetInteractivility(true);
+            yield break;
+        }
+
+        //
+        yield return new WaitForSeconds(1.0f);
+        //
+        confirmationController.Confirm("本当ですね?", true);
+        yield return new WaitUntil(() => confirmationController.activeSelf == false);
+        if (confirmationController.answer == false)
+        {
+            SetInteractivility(true);
+            yield break;
+        }
+
+        // ここに終了処理を書く
+        Debug.Log("終了処理は未実装です。");
     }
 
 }
