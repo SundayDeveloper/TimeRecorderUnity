@@ -41,7 +41,21 @@ public class SceneController : MonoBehaviour
         var Base = Canvas.transform.Find("Base").gameObject;
         ProjectCodeBase = Base.transform.Find("ProjectCodeBase").gameObject;
         JobSelectBase = Base.transform.Find("JobSelectBase").gameObject;
+        //
+        JobSelectButtons = new GameObject[numOfJobSelectButtons];
+        for (int i = 0; i < numOfJobSelectButtons; i++)
+        {
+            // iをゼロつめして二桁にする
+            JobSelectButtons[i] = JobSelectBase.transform.Find("JobSelectButton" + i.ToString("00")).gameObject;
+            JobSelectButtons[i].SetActive(false);
+        }
 
+        //　
+        BreakButton = JobSelectBase.transform.Find(nameof(BreakButton)).gameObject;
+        BreakButton.SetActive(true);
+
+        ExitButton = JobSelectBase.transform.Find(nameof(ExitButton)).gameObject;
+        ExitButton.SetActive(true);
 
         // 
         PreviousButton = JobSelectBase.transform.Find(nameof(PreviousButton)).gameObject;
@@ -50,20 +64,7 @@ public class SceneController : MonoBehaviour
         NextButton = JobSelectBase.transform.Find(nameof(NextButton)).gameObject;
         NextButton.SetActive(false);
 
-        //
-        BreakButton = JobSelectBase.transform.Find(nameof(BreakButton)).gameObject;
-        BreakButton.SetActive(true);
-
-        ExitButton = JobSelectBase.transform.Find(nameof(ExitButton)).gameObject;
-        ExitButton.SetActive(true);
-
-        JobSelectButtons = new GameObject[numOfJobSelectButtons];
-        for (int i = 0; i < numOfJobSelectButtons; i++)
-        {
-            // iをゼロつめして二桁にする
-            JobSelectButtons[i] = JobSelectBase.transform.Find("JobSelectButton" + i.ToString("00")).gameObject;
-            JobSelectButtons[i].SetActive(false);
-        }
+        /* ジョブの登録 */
         var CreateJobBase = Base.transform.Find("CreateJobBase").gameObject;
         JobInputField = CreateJobBase.transform.Find("JobInputField").gameObject;
         CreateJobButton = CreateJobBase.transform.Find("CreateJobButton").gameObject;
