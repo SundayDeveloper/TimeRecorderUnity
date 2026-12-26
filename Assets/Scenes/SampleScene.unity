@@ -2113,6 +2113,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JobRegisterController
   JobRegisterBase: {fileID: 244431096}
   MessageBox: {fileID: 266153441}
+  jobNames: []
 --- !u!4 &581364704
 Transform:
   m_ObjectHideFlags: 0
@@ -2741,10 +2742,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneController
   Canvas: {fileID: 990485238}
-  numberOfJobPages: 0
-  CurrentJobPage: 0
   jobRegisterController: {fileID: 581364703}
-  confirmationController: {fileID: 520659059}
+  jobSelectController: {fileID: 787061928}
 --- !u!4 &711094201
 Transform:
   m_ObjectHideFlags: 0
@@ -2755,6 +2754,54 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 148.25888, y: 498.06155, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &787061927
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 787061929}
+  - component: {fileID: 787061928}
+  m_Layer: 0
+  m_Name: JobSelectController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &787061928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787061927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c66ebec39d874246b90ee31e0aeb5fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JobSelectController
+  JobSelectBase: {fileID: 677541649}
+  numberOfJobPages: 0
+  CurrentJobPage: 0
+  confirmationController: {fileID: 520659059}
+--- !u!4 &787061929
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787061927}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 147, y: 38.27782, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6134,8 +6181,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 711094200}
-        m_TargetAssemblyTypeName: SceneController, Assembly-CSharp
+      - m_Target: {fileID: 787061928}
+        m_TargetAssemblyTypeName: JobSelectController, Assembly-CSharp
         m_MethodName: OnBreakButtonClicked
         m_Mode: 1
         m_Arguments:
@@ -8264,8 +8311,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 711094200}
-        m_TargetAssemblyTypeName: SceneController, Assembly-CSharp
+      - m_Target: {fileID: 787061928}
+        m_TargetAssemblyTypeName: JobSelectController, Assembly-CSharp
         m_MethodName: OnExitButtonClicked
         m_Mode: 1
         m_Arguments:
@@ -9024,3 +9071,4 @@ SceneRoots:
   - {fileID: 711094201}
   - {fileID: 520659060}
   - {fileID: 581364704}
+  - {fileID: 787061929}
