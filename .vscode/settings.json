@@ -69,5 +69,6 @@
     },
     "dotnet.defaultSolution": "TimeRecorderUnity.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false,
-    "terminal.integrated.defaultProfile.windows": "Git Bash"
+    "terminal.integrated.defaultProfile.windows": "Git Bash",
+    "dotnet.codeLens.enableReferencesCodeLens": true
 }
