@@ -1,0 +1,3 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" authoring-id="890703421">
+    <ui:DropdownField label="" enabled="true" choices="tlp,c++,english_learning" style="width: 44.6%; height: 4.95%; left: 44.5%; top: 1.5%; font-size: 14px; -unity-font-style: bold; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Resources/Fonts%20&amp;%20Materials/YUGOTHR%20SDF.asset?fileID=11400000&amp;guid=18f15bec425ea4047b164a72b74252ca&amp;type=2#YUGOTHR SDF&quot;); -unity-text-align: upper-center;"/>
+</ui:UXML>
