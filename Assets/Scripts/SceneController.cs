@@ -29,22 +29,19 @@ public class SceneController : MonoBehaviour
     GameObject[] JobSelectButtons;
 
     // Job Registration 
-    GameObject JobInputField;
-    GameObject CreateJobButton;
-
+    [SerializeField] JobRegisterController jobRegisterController;
     // Confirmation
     [SerializeField] ConfirmationController confirmationController;
 
     // Internal Data
     RecordManager eventManager;
-    List<string> jobNames;
-    RecordManager jobManager;
 
 
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
+
     {
         /* GUIの一番上の階層を取得 */
         var Base = Canvas.transform.Find("Base").gameObject;
@@ -78,27 +75,24 @@ public class SceneController : MonoBehaviour
         NextButton.SetActive(false);
 
         /* ジョブの登録 */
-        var CreateJobBase = Base.transform.Find("CreateJobBase").gameObject;
-        JobInputField = CreateJobBase.transform.Find("JobInputField").gameObject;
-        CreateJobButton = CreateJobBase.transform.Find("CreateJobButton").gameObject;
-        
+       
     }
 
-    void SetInteractivility(bool interactive)
+    void SetInteractivility(bool isInteractable)
     {
-        PreviousButton.GetComponent<Button>().interactable = interactive;
-        NextButton.GetComponent<Button>().interactable = interactive;
+        PreviousButton.GetComponent<Button>().interactable = isInteractable;
+        NextButton.GetComponent<Button>().interactable = isInteractable;
 
-        BreakButton.GetComponent<Button>().interactable = interactive;
-        ExitButton.GetComponent<Button>().interactable = interactive;
+        BreakButton.GetComponent<Button>().interactable = isInteractable;
+        ExitButton.GetComponent<Button>().interactable = isInteractable;
 
         for (int i = 0; i < numOfJobSelectButtons; i++)
         {
-            JobSelectButtons[i].GetComponent<Button>().interactable = interactive;
+            JobSelectButtons[i].GetComponent<Button>().interactable = isInteractable;
         }
 
-        JobInputField.GetComponent<TMP_InputField>().interactable = interactive;
-        CreateJobButton.GetComponent<Button>().interactable = interactive;
+        jobRegisterController.SetInteractable(isInteractable);
+
     }
 
 
