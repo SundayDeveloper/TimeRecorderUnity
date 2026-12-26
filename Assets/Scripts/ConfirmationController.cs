@@ -1,3 +1,4 @@
+using  System;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -7,7 +8,7 @@ public class ConfirmationController : MonoBehaviour
     [SerializeField] GameObject ConfirmBase;
     TMP_Text ConfirmText;
 
-    public bool? answer;
+    [System.NonSerialized] public bool? answer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

@@ -5,6 +5,6 @@ public enum FocusStatus
   NotFocused,
   RequireFocus,
   IsFocused,
-  RequreToUnfocus
+  RequireUnfocus
 
 }
