@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Data;
 using TMPro;
 using Unity.VisualScripting;
@@ -18,12 +20,16 @@ public class SceneController : MonoBehaviour
     GameObject ExitButton;
 
     const int numOfJobSelectButtons = 15;
+    [SerializeField] int numberOfJobPages;
+    [SerializeField] int CurrentJobPage;
+
     GameObject[] JobSelectButtons;
     GameObject JobInputField;
 
     GameObject CreateJobButton;
 
     RecordManager eventManager;
+    List<string> jobNames;
     RecordManager jobManager;
 
     [SerializeField] ConfirmationController confirmationController;
