@@ -549,7 +549,7 @@ GameObject:
   - component: {fileID: 227167813}
   - component: {fileID: 227167812}
   m_Layer: 5
-  m_Name: CreateJobButton
+  m_Name: JobRegisterButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -671,7 +671,7 @@ GameObject:
   - component: {fileID: 244431099}
   - component: {fileID: 244431098}
   m_Layer: 5
-  m_Name: CreateJobBase
+  m_Name: JobRegisterBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1911,7 +1911,7 @@ GameObject:
   - component: {fileID: 579652528}
   - component: {fileID: 579652527}
   m_Layer: 5
-  m_Name: CreateCodeBaseNameBackground
+  m_Name: JobRegisterBaseNameBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2588,6 +2588,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneController
   Canvas: {fileID: 990485238}
+  numberOfJobPages: 0
+  CurrentJobPage: 0
   confirmationController: {fileID: 520659059}
 --- !u!4 &711094201
 Transform:
@@ -2616,7 +2618,7 @@ GameObject:
   - component: {fileID: 792826367}
   - component: {fileID: 792826366}
   m_Layer: 5
-  m_Name: CreateCodeBaseName
+  m_Name: JobRegisterBaseName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4389,7 +4391,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1074454688
 RectTransform:
   m_ObjectHideFlags: 0
