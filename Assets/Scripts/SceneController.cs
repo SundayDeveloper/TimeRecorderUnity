@@ -9,10 +9,13 @@ using UnityEngine.UI;
 
 public class SceneController : MonoBehaviour
 {
+    // Top 
     [SerializeField] GameObject Canvas;
 
+    // Project Code 
     GameObject ProjectCodeBase;
 
+    // Job Selection
     GameObject JobSelectBase;
     GameObject PreviousButton;
     GameObject NextButton;
@@ -24,22 +27,32 @@ public class SceneController : MonoBehaviour
     [SerializeField] int CurrentJobPage;
 
     GameObject[] JobSelectButtons;
-    GameObject JobInputField;
 
+    // Job Registration 
+    GameObject JobInputField;
     GameObject CreateJobButton;
 
+    // Confirmation
+    [SerializeField] ConfirmationController confirmationController;
+
+    // Internal Data
     RecordManager eventManager;
     List<string> jobNames;
     RecordManager jobManager;
 
-    [SerializeField] ConfirmationController confirmationController;
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //
+        /* GUIの一番上の階層を取得 */
         var Base = Canvas.transform.Find("Base").gameObject;
+
+        /* プロジェクト選択 */
         ProjectCodeBase = Base.transform.Find("ProjectCodeBase").gameObject;
+
+        /* ジョブ選択 */
         JobSelectBase = Base.transform.Find("JobSelectBase").gameObject;
         //
         JobSelectButtons = new GameObject[numOfJobSelectButtons];
