@@ -16,7 +16,8 @@ public class JobRegisterController : MonoBehaviour
     GameObject MessageText;
     string messageToShow;
 
-    public FocusStatus? focusStatus { get; private set; }
+    [System.NonSerialized] public FocusStatus? focusStatus;
+
     [SerializeField] List<string> jobNames;
     RecordManager jobManager;
     
@@ -35,6 +36,8 @@ public class JobRegisterController : MonoBehaviour
         //
         jobNames = new List<string>();
         jobManager = new RecordManager();
+        //
+        focusStatus = FocusStatus.NotFocused;
     }
 
     // Update is called once per frame
@@ -51,6 +54,7 @@ public class JobRegisterController : MonoBehaviour
 
     public void OnJobRegisterButtonClicked()
     {
+
         StartCoroutine( RegisterJob() );        
     }
 
@@ -62,7 +66,7 @@ public class JobRegisterController : MonoBehaviour
     IEnumerator RegisterJob()
     {
         focusStatus = FocusStatus.RequireFocus;
-        //yield return new WaitUntil( () => focusStatus == FocusStatus.IsFocused );
+        yield return new WaitForSeconds(0.1f);
 
         var jobName = JobInputField.GetComponent<TMP_InputField>().text.Trim();
         bool requireMessage = false;
@@ -93,6 +97,8 @@ public class JobRegisterController : MonoBehaviour
         jobManager.AddEvent(jobName);
 
         JobInputField.GetComponent<TMP_InputField>().text = "";
+
+        focusStatus = FocusStatus.RequireUnfocus;
 
         yield return null;
     }

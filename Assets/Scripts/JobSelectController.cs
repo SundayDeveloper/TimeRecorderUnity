@@ -19,6 +19,7 @@ public class JobSelectController : MonoBehaviour
 
     [SerializeField] ConfirmationController confirmationController;
 
+    [System.NonSerialized] public FocusStatus? focusStatus;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -46,6 +47,8 @@ public class JobSelectController : MonoBehaviour
         NextButton = JobSelectBase.transform.Find(nameof(NextButton)).gameObject;
         NextButton.SetActive(false);
 
+        //
+        focusStatus = FocusStatus.NotFocused;
     }
 
     public void SetInteractable(bool isInteractable)
@@ -71,6 +74,9 @@ public class JobSelectController : MonoBehaviour
 
     IEnumerator RecordJob(string ActionName)
     {
+        focusStatus = FocusStatus.RequireFocus;
+        yield return new WaitForSeconds(0.1f);
+
         SetInteractable(false);
         confirmationController.Confirm(ActionName);
         yield return new WaitUntil(() => confirmationController.activeSelf == false);
@@ -84,11 +90,14 @@ public class JobSelectController : MonoBehaviour
         {
             Debug.Log($"{ActionName}をキャンセルしました。");
         }
+
+        focusStatus = FocusStatus.RequireUnfocus;
         yield return null;
     }
 
     public void OnBreakButtonClicked()
     {
+
         StartCoroutine(RecordJob("休憩"));
     }
 
