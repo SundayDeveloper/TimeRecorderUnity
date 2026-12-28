@@ -13,13 +13,13 @@ public class SceneController : MonoBehaviour
     [SerializeField] GameObject Canvas;
 
     GameObject ProjectCodeBase;
-    [SerializeField] JobRegisterController jobRegisterController;
+    [SerializeField] ProjectCodeSelectorController projectCodeSelectorController;
     [SerializeField] JobSelectController jobSelectController;
-
+    [SerializeField] JobRegisterController jobRegisterController;
     enum FocusedBase
     {
         None,
-        ProjectCode,
+        ProjectCodeSelector,
         JobSelect,
         JobRegister,
     }
@@ -47,15 +47,14 @@ public class SceneController : MonoBehaviour
         focusStatus = FocusStatus.NotFocused;
     }
 
-    void SetInteractivility(bool isInteractable)
-    {
-        jobSelectController.SetInteractable(isInteractable);
-        jobRegisterController.SetInteractable(isInteractable);
-    }
-
     void FindBaseRequiringFocus()
     {
-        if (jobSelectController.focusStatus == FocusStatus.RequireFocus)
+        if (projectCodeSelectorController.focusStatus == FocusStatus.RequireFocus)
+        {
+            focusedBase = FocusedBase.ProjectCodeSelector;
+            focusStatus = FocusStatus.RequireFocus;
+        }
+        else if (jobSelectController.focusStatus == FocusStatus.RequireFocus)
         {
             focusedBase = FocusedBase.JobSelect;
             focusStatus = FocusStatus.RequireFocus;
@@ -71,11 +70,18 @@ public class SceneController : MonoBehaviour
     {
         switch (focusedBase)
         {
+            case FocusedBase.ProjectCodeSelector :
+                projectCodeSelectorController.focusStatus = FocusStatus.IsFocused;
+                jobSelectController.SetInteractable(false);
+                jobRegisterController.SetInteractable(false);
+                break;
             case FocusedBase.JobSelect:
+                projectCodeSelectorController.SetInteractable(false);
                 jobSelectController.focusStatus = FocusStatus.IsFocused;
                 jobRegisterController.SetInteractable(false);
                 break;
             case FocusedBase.JobRegister:
+                projectCodeSelectorController.SetInteractable(false);
                 jobSelectController.SetInteractable(false);
                 jobRegisterController.focusStatus = FocusStatus.IsFocused;
                 break;
@@ -85,9 +91,11 @@ public class SceneController : MonoBehaviour
 
     void UnfocusBase()
     {
+        projectCodeSelectorController.SetInteractable(true);
         jobSelectController.SetInteractable(true);
         jobRegisterController.SetInteractable(true);
 
+        projectCodeSelectorController.focusStatus = FocusStatus.NotFocused;
         jobSelectController.focusStatus = FocusStatus.NotFocused;
         jobRegisterController.focusStatus = FocusStatus.NotFocused;
 
@@ -115,8 +123,6 @@ public class SceneController : MonoBehaviour
         }
 
     }
-
-
 
     private void OnDestroy()
     {
