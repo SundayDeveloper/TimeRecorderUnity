@@ -24,9 +24,9 @@ public class SceneController : MonoBehaviour
         JobRegister,
     }
 
-    FocusStatus? focusStatus;
+    [SerializeField] public FocusStatus focusStatus;
 
-    FocusedBase focusedBase;
+    [SerializeField] FocusedBase focusedBase;
 
     // Internal Data
     RecordManager eventManager;
@@ -89,6 +89,23 @@ public class SceneController : MonoBehaviour
         focusStatus = FocusStatus.IsFocused;
     }
 
+    void FindBaseRequiringUnfocus()
+    {
+
+        if (projectCodeSelectorController.focusStatus == FocusStatus.RequireUnfocus)
+        {
+            focusStatus = FocusStatus.RequireUnfocus;
+        }
+        else if (jobSelectController.focusStatus == FocusStatus.RequireUnfocus)
+        {
+            focusStatus = FocusStatus.RequireUnfocus;
+        }
+        else if (jobRegisterController.focusStatus == FocusStatus.RequireUnfocus)
+        {
+            focusStatus = FocusStatus.RequireUnfocus;
+        }
+    }
+
     void UnfocusBase()
     {
         projectCodeSelectorController.SetInteractable(true);
@@ -106,22 +123,22 @@ public class SceneController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (focusedBase == FocusedBase.None)
+        switch (focusStatus)
         {
-            FindBaseRequiringFocus();
-            return;
+            case FocusStatus.NotFocused:
+                FindBaseRequiringFocus();
+                break;
+            case FocusStatus.RequireFocus:
+                FocusBase();
+                break;
+            case FocusStatus.IsFocused:
+                FindBaseRequiringUnfocus();
+                break;
+            case FocusStatus.RequireUnfocus:
+                UnfocusBase();
+                break;
         }
-
-        if (focusStatus == FocusStatus.RequireFocus)
-        {
-            FocusBase();
-        }
-
-        if (focusStatus == FocusStatus.RequireUnfocus)
-        {
-            UnfocusBase();
-        }
-
+ 
     }
 
     private void OnDestroy()

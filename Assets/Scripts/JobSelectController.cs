@@ -19,7 +19,7 @@ public class JobSelectController : MonoBehaviour
 
     [SerializeField] ConfirmationController confirmationController;
 
-    [System.NonSerialized] public FocusStatus? focusStatus;
+    [SerializeField] public FocusStatus focusStatus;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -103,6 +103,9 @@ public class JobSelectController : MonoBehaviour
 
     IEnumerator TerminateApplication()
     {
+        focusStatus = FocusStatus.RequireFocus;
+        yield return new WaitForSeconds(0.1f);
+
         //
         SetInteractable(false);
         confirmationController.Confirm("就寝");
@@ -110,6 +113,7 @@ public class JobSelectController : MonoBehaviour
         if (confirmationController.answer == false)
         {
             SetInteractable(true);
+            focusStatus = FocusStatus.RequireUnfocus;
             yield break;
         }
 
@@ -121,12 +125,14 @@ public class JobSelectController : MonoBehaviour
         if (confirmationController.answer == false)
         {
             SetInteractable(true);
+            focusStatus = FocusStatus.RequireUnfocus;
             yield break;
         }
 
         // ここに終了処理を書く
         Debug.Log("終了処理は未実装です。");
         SetInteractable(true);
+        focusStatus = FocusStatus.RequireUnfocus;
     }
 
 

@@ -3,7 +3,7 @@ using UnityEngine;
 public class ProjectCodeSelectorController : MonoBehaviour
 {   
     [SerializeField] GameObject ProjectCodeSelector;
-    public FocusStatus focusStatus;
+    [SerializeField] public FocusStatus focusStatus;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

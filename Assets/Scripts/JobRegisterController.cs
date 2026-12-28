@@ -16,7 +16,7 @@ public class JobRegisterController : MonoBehaviour
     GameObject MessageText;
     string messageToShow;
 
-    [System.NonSerialized] public FocusStatus? focusStatus;
+    [SerializeField] public FocusStatus focusStatus;
 
     [SerializeField] List<string> jobNames;
     RecordManager jobManager;
@@ -90,6 +90,7 @@ public class JobRegisterController : MonoBehaviour
             yield return new WaitUntil( () => MessageBox.activeSelf == false );
             MessageBox.SetActive(false);
             JobInputField.GetComponent<TMP_InputField>().text = "";
+            focusStatus = FocusStatus.RequireUnfocus;
             yield break;            
         }
 
