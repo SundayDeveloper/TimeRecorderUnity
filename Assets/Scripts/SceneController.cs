@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Data;
 using TMPro;
 using Unity.VisualScripting;
@@ -7,140 +9,152 @@ using UnityEngine.UI;
 
 public class SceneController : MonoBehaviour
 {
+    // Top 
     [SerializeField] GameObject Canvas;
 
     GameObject ProjectCodeBase;
+    [SerializeField] ProjectCodeSelectorController projectCodeSelectorController;
+    [SerializeField] JobSelectController jobSelectController;
+    [SerializeField] JobRegisterController jobRegisterController;
 
-    GameObject JobSelectBase;
-    GameObject PreviousButton;
-    GameObject NextButton;
-    GameObject BreakButton;
-    GameObject ExitButton;
+    [SerializeField] bool IsInitialized = false;
 
-    const int numOfJobSelectButtons = 15;
-    GameObject[] JobSelectButtons;
-    GameObject JobInputField;
+    enum FocusedBase
+    {
+        None,
+        ProjectCodeSelector,
+        JobSelect,
+        JobRegister,
+    }
 
-    GameObject CreateJobButton;
+    [SerializeField] public FocusStatus focusStatus;
 
+    [SerializeField] FocusedBase focusedBase;
+
+    // Internal Data
     RecordManager eventManager;
-    RecordManager jobManager;
-
-    [SerializeField] ConfirmationController confirmationController;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
+
     {
-        //
+        /* GUIの一番上の階層を取得 */
         var Base = Canvas.transform.Find("Base").gameObject;
-        ProjectCodeBase = Base.transform.Find("ProjectCodeBase").gameObject;
-        JobSelectBase = Base.transform.Find("JobSelectBase").gameObject;
 
+        /* プロジェクト選択 */
+        ProjectCodeBase = Base.transform.Find("ProjectCodeBase").gameObject;       
 
-        // 
-        PreviousButton = JobSelectBase.transform.Find(nameof(PreviousButton)).gameObject;
-        PreviousButton.SetActive(false);
-
-        NextButton = JobSelectBase.transform.Find(nameof(NextButton)).gameObject;
-        NextButton.SetActive(false);
-
-        //
-        BreakButton = JobSelectBase.transform.Find(nameof(BreakButton)).gameObject;
-        BreakButton.SetActive(true);
-
-        ExitButton = JobSelectBase.transform.Find(nameof(ExitButton)).gameObject;
-        ExitButton.SetActive(true);
-
-        JobSelectButtons = new GameObject[numOfJobSelectButtons];
-        for (int i = 0; i < numOfJobSelectButtons; i++)
-        {
-            // iをゼロつめして二桁にする
-            JobSelectButtons[i] = JobSelectBase.transform.Find("JobSelectButton" + i.ToString("00")).gameObject;
-            JobSelectButtons[i].SetActive(false);
-        }
-        var CreateJobBase = Base.transform.Find("CreateJobBase").gameObject;
-        JobInputField = CreateJobBase.transform.Find("JobInputField").gameObject;
-        CreateJobButton = CreateJobBase.transform.Find("CreateJobButton").gameObject;
-        
+        /**/
+        focusedBase = FocusedBase.None;
+        focusStatus = FocusStatus.NotFocused;
     }
 
-    void SetInteractivility(bool interactive)
+    void FindBaseRequiringFocus()
     {
-        PreviousButton.GetComponent<Button>().interactable = interactive;
-        NextButton.GetComponent<Button>().interactable = interactive;
-
-        BreakButton.GetComponent<Button>().interactable = interactive;
-        ExitButton.GetComponent<Button>().interactable = interactive;
-
-        for (int i = 0; i < numOfJobSelectButtons; i++)
+        if (projectCodeSelectorController.focusStatus == FocusStatus.RequireFocus)
         {
-            JobSelectButtons[i].GetComponent<Button>().interactable = interactive;
+            focusedBase = FocusedBase.ProjectCodeSelector;
+            focusStatus = FocusStatus.RequireFocus;
         }
-
-        JobInputField.GetComponent<TMP_InputField>().interactable = interactive;
-        CreateJobButton.GetComponent<Button>().interactable = interactive;
+        else if (jobSelectController.focusStatus == FocusStatus.RequireFocus)
+        {
+            focusedBase = FocusedBase.JobSelect;
+            focusStatus = FocusStatus.RequireFocus;
+        }
+        else if (jobRegisterController.focusStatus == FocusStatus.RequireFocus)
+        {
+            focusedBase = FocusedBase.JobRegister;
+            focusStatus = FocusStatus.RequireFocus;
+        }
     }
 
-
-    IEnumerator RecordJob(string ActionName)
+    void FocusBase()
     {
-        SetInteractivility(false);
-        confirmationController.Confirm(ActionName);
-        yield return new WaitUntil(() => confirmationController.activeSelf == false);
-        SetInteractivility(true);
+        switch (focusedBase)
+        {
+            case FocusedBase.ProjectCodeSelector :
+                projectCodeSelectorController.focusStatus = FocusStatus.IsFocused;
+                jobSelectController.SetInteractable(false);
+                jobRegisterController.SetInteractable(false);
+                break;
+            case FocusedBase.JobSelect:
+                projectCodeSelectorController.SetInteractable(false);
+                jobSelectController.focusStatus = FocusStatus.IsFocused;
+                jobRegisterController.SetInteractable(false);
+                break;
+            case FocusedBase.JobRegister:
+                projectCodeSelectorController.SetInteractable(false);
+                jobSelectController.SetInteractable(false);
+                jobRegisterController.focusStatus = FocusStatus.IsFocused;
+                break;
+        }
+        focusStatus = FocusStatus.IsFocused;
+    }
 
-        if(confirmationController.answer == true)
+    void FindBaseRequiringUnfocus()
+    {
+
+        if (projectCodeSelectorController.focusStatus == FocusStatus.RequireUnfocus)
         {
-            Debug.Log($"{ActionName}を開始します。");
+            focusStatus = FocusStatus.RequireUnfocus;
         }
-        else
+        else if (jobSelectController.focusStatus == FocusStatus.RequireUnfocus)
         {
-            Debug.Log($"{ActionName}をキャンセルしました。");
+            focusStatus = FocusStatus.RequireUnfocus;
         }
-        yield return null;
+        else if (jobRegisterController.focusStatus == FocusStatus.RequireUnfocus)
+        {
+            focusStatus = FocusStatus.RequireUnfocus;
+        }
+    }
+
+    void UnfocusBase()
+    {
+        projectCodeSelectorController.SetInteractable(true);
+        jobSelectController.SetInteractable(true);
+        jobRegisterController.SetInteractable(true);
+
+        projectCodeSelectorController.focusStatus = FocusStatus.NotFocused;
+        jobSelectController.focusStatus = FocusStatus.NotFocused;
+        jobRegisterController.focusStatus = FocusStatus.NotFocused;
+
+        if (focusedBase == FocusedBase.JobRegister)
+        {            
+            jobSelectController.RespondToJobRegister(jobRegisterController.GetJobNames());
+            jobRegisterController.SaveJobNames(jobSelectController.GetJobNames());
+        }
+
+        focusedBase = FocusedBase.None;
+        focusStatus = FocusStatus.NotFocused;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
-    }
-
-    public void OnBreakButtonClicked()
-    {
-        StartCoroutine(RecordJob("休憩"));
-    }
-
-    public void OnExitButtonClicked()
-    {
-        StartCoroutine(TerminateApplication());
-    }
-
-    IEnumerator TerminateApplication()
-    {
-        //
-        SetInteractivility(false);
-        confirmationController.Confirm("就寝");
-        yield return new WaitUntil(() => confirmationController.activeSelf == false);        
-        if (confirmationController.answer == false)
+        if (!IsInitialized)
         {
-            SetInteractivility(true);
-            yield break;
+            IsInitialized = true;
+            // ジョブ名の読み込み
+            jobRegisterController.LoadJobNames();
+            jobSelectController.RespondToJobLoad(jobRegisterController.GetJobNames());
         }
 
-        //
-        yield return new WaitForSeconds(1.0f);
-        //
-        confirmationController.Confirm("本当ですね?", true);
-        yield return new WaitUntil(() => confirmationController.activeSelf == false);
-        if (confirmationController.answer == false)
+        switch (focusStatus)
         {
-            SetInteractivility(true);
-            yield break;
+            case FocusStatus.NotFocused:
+                FindBaseRequiringFocus();
+                break;
+            case FocusStatus.RequireFocus:
+                FocusBase();
+                break;
+            case FocusStatus.IsFocused:
+                FindBaseRequiringUnfocus();
+                break;
+            case FocusStatus.RequireUnfocus:
+                UnfocusBase();
+                break;
         }
-
-        // ここに終了処理を書く
-        Debug.Log("終了処理は未実装です。");
+ 
     }
 
     private void OnDestroy()
