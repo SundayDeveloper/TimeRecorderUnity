@@ -2746,6 +2746,7 @@ MonoBehaviour:
   projectCodeSelectorController: {fileID: 1775406871}
   jobSelectController: {fileID: 861969163}
   jobRegisterController: {fileID: 581364703}
+  IsInitialized: 0
   focusStatus: 0
   focusedBase: 0
 --- !u!4 &711094201
@@ -3347,6 +3348,7 @@ MonoBehaviour:
   JobSelectBase: {fileID: 677541649}
   numberOfJobPages: 0
   CurrentJobPage: 0
+  jobNames: []
   confirmationController: {fileID: 520659059}
   focusStatus: 0
 --- !u!4 &861969164
@@ -4022,7 +4024,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 942234936}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 861969163}
+        m_TargetAssemblyTypeName: JobSelectController, Assembly-CSharp
+        m_MethodName: OnNextButtonClicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &942234936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6063,7 +6077,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1433773067}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 861969163}
+        m_TargetAssemblyTypeName: JobSelectController, Assembly-CSharp
+        m_MethodName: OnPreviousButtonClicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1433773067
 MonoBehaviour:
   m_ObjectHideFlags: 0

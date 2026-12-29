@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,10 +18,15 @@ public class JobSelectController : MonoBehaviour
     [SerializeField] int CurrentJobPage;
 
     GameObject[] JobSelectButtons;
+    [SerializeField] List<string> jobNames;
 
     [SerializeField] ConfirmationController confirmationController;
 
     [SerializeField] public FocusStatus focusStatus;
+    public List<string> GetJobNames()
+    {
+        return new List<string>(jobNames);
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -72,6 +79,64 @@ public class JobSelectController : MonoBehaviour
 
     }
 
+    public void RespondToJobLoad(List<string> jobNamesLoaded)
+    {
+        if (jobNamesLoaded == null || jobNamesLoaded.Count == 0) { return; }
+
+        jobNames = jobNamesLoaded;
+        numberOfJobPages = Mathf.CeilToInt((float)jobNames.Count / numOfJobSelectButtons);
+        CurrentJobPage = 0;
+
+        UpdateJobSelectButtons();
+    }
+
+    public void RespondToJobRegister(List<string> jobNamesNew)
+    {
+        if (jobNamesNew == null || jobNamesNew.Count == 0) { return; }
+        if (jobNames != null && jobNamesNew.SequenceEqual(jobNames)) { return; }
+
+        jobNames = jobNamesNew;
+        numberOfJobPages = Mathf.CeilToInt((float)jobNames.Count / numOfJobSelectButtons);
+        CurrentJobPage = numberOfJobPages - 1;
+
+        UpdateJobSelectButtons();
+    }
+
+    public void UpdateJobSelectButtons()
+    {
+        var jobIndexBegin = CurrentJobPage * numOfJobSelectButtons;
+        var jobIndexEnd   = Mathf.Min(jobIndexBegin + numOfJobSelectButtons, jobNames.Count);
+        var numberOfActiveButtons = jobIndexEnd - jobIndexBegin;
+
+        for (int iButton = 0; iButton < numberOfActiveButtons; iButton++)
+        {
+            Debug.Log($"Setting job select button {iButton}/{JobSelectButtons.Length} to jobNames {jobIndexBegin + iButton} / {jobNames.Count}");
+            JobSelectButtons[iButton].GetComponentInChildren<TMPro.TMP_Text>().text = jobNames[jobIndexBegin + iButton];
+        }
+        for (int iButton = 0; iButton < numberOfActiveButtons; iButton++)
+        {
+            JobSelectButtons[iButton].SetActive(true);            
+        }
+        for (int iButton = numberOfActiveButtons; iButton < numOfJobSelectButtons; iButton++)
+        {
+            JobSelectButtons[iButton].SetActive(false);
+        }
+
+        PreviousButton.SetActive(CurrentJobPage > 0);
+        NextButton.SetActive(CurrentJobPage < numberOfJobPages - 1);
+    }
+
+    public void OnPreviousButtonClicked()
+    {
+        --CurrentJobPage;
+        UpdateJobSelectButtons();
+    }
+
+    public void OnNextButtonClicked()
+    {
+        ++CurrentJobPage;
+        UpdateJobSelectButtons();
+    }
     IEnumerator RecordJob(string ActionName)
     {
         focusStatus = FocusStatus.RequireFocus;

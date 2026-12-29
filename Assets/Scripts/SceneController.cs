@@ -16,6 +16,9 @@ public class SceneController : MonoBehaviour
     [SerializeField] ProjectCodeSelectorController projectCodeSelectorController;
     [SerializeField] JobSelectController jobSelectController;
     [SerializeField] JobRegisterController jobRegisterController;
+
+    [SerializeField] bool IsInitialized = false;
+
     enum FocusedBase
     {
         None,
@@ -30,7 +33,6 @@ public class SceneController : MonoBehaviour
 
     // Internal Data
     RecordManager eventManager;
-
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -116,6 +118,12 @@ public class SceneController : MonoBehaviour
         jobSelectController.focusStatus = FocusStatus.NotFocused;
         jobRegisterController.focusStatus = FocusStatus.NotFocused;
 
+        if (focusedBase == FocusedBase.JobRegister)
+        {            
+            jobSelectController.RespondToJobRegister(jobRegisterController.GetJobNames());
+            jobRegisterController.SaveJobNames(jobSelectController.GetJobNames());
+        }
+
         focusedBase = FocusedBase.None;
         focusStatus = FocusStatus.NotFocused;
     }
@@ -123,6 +131,14 @@ public class SceneController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!IsInitialized)
+        {
+            IsInitialized = true;
+            // ジョブ名の読み込み
+            jobRegisterController.LoadJobNames();
+            jobSelectController.RespondToJobLoad(jobRegisterController.GetJobNames());
+        }
+
         switch (focusStatus)
         {
             case FocusStatus.NotFocused:

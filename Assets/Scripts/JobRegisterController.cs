@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -20,7 +21,32 @@ public class JobRegisterController : MonoBehaviour
 
     [SerializeField] List<string> jobNames;
     RecordManager jobManager;
-    
+
+    public List<string> GetJobNames()
+    {
+        return new List<string>(jobNames);
+    }
+
+    public void SaveJobNames(List<string> joNamesLast)
+    {
+        var filename = "jobnames.txt";
+        this.jobManager.ClearEvents();
+        DateTime now = DateTime.Now;
+        for (int i = 0; i < joNamesLast.Count; i++)
+        {
+            jobManager.AddEvent(joNamesLast[i], now.AddMinutes((double)i));
+        }
+        jobManager.SaveEventFile(filename);
+    }
+
+    public void LoadJobNames()
+    {
+        var filename = "jobnames.txt";
+        if (!File.Exists(filename)) { return; }
+        Debug.Log($"Loading job names from {filename}");
+        jobManager.LoadEventFile(filename);
+        jobNames = new List<string>(jobManager.GetEventName());        
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
