@@ -123,7 +123,7 @@ public class JobSelectController : MonoBehaviour
         }
 
         PreviousButton.SetActive(CurrentJobPage > 0);
-        NextButton.SetActive(CurrentJobPage < numberOfJobPages - 1);
+        NextButton    .SetActive(CurrentJobPage < numberOfJobPages - 1);
     }
 
     public void OnPreviousButtonClicked()
